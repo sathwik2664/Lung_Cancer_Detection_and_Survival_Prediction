@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lung Cancer Classification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="/">← Back to Home</a>
+        </nav>
+
+        <header>
+            <h1>🔬 Lung Cancer Classification</h1>
+            <p class="subtitle">Upload a lung tissue image for AI analysis</p>
+        </header>
+
+        <div class="upload-section">
+            <form id="classificationForm" enctype="multipart/form-data">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon"></div>
+                    <p>Click to upload or drag and drop</p>
+                    <p class="upload-hint">PNG, JPG or JPEG (Max 16MB)</p>
+                    <input type="file" id="fileInput" name="file" accept="image/*" required>
+                </div>
+                
+                <div id="imagePreview" class="image-preview" style="display: none;">
+                    <img id="previewImg" src="" alt="Preview">
+                    <button type="button" class="btn-remove" onclick="removeImage()">✕ Remove</button>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large" id="submitBtn">
+                    Analyze Image
+                </button>
+            </form>
+        </div>
+
+        <div id="loader" class="loader" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing image...</p>
+        </div>
+
+        <div id="results" class="results-section" style="display: none;">
+            <h2>Analysis Results</h2>
+            
+            <div class="result-card highlight">
+                <h3>Predicted Diagnosis</h3>
+                <div class="result-value" id="predictedClass">-</div>
+                <div class="confidence-badge" id="confidenceBadge">
+                    Confidence: <span id="confidence">-</span>%
+                </div>
+            </div>
+
+            <div class="result-card">
+                <h3>Detailed Probabilities</h3>
+                <div class="probability-list" id="probabilityList"></div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="resetForm()">Analyze Another Image</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const uploadArea = document.getElementById('uploadArea');
+        const imagePreview = document.getElementById('imagePreview');
+        const previewImg = document.getElementById('previewImg');
+        const form = document.getElementById('classificationForm');
+        const loader = document.getElementById('loader');
+        const results = document.getElementById('results');
+
+        // File upload handling
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '#007bff';
+            uploadArea.style.backgroundColor = '#f0f8ff';
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.borderColor = '#ddd';
+            uploadArea.style.backgroundColor = '#f9f9f9';
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '#ddd';
+            uploadArea.style.backgroundColor = '#f9f9f9';
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                previewImage(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                previewImage(e.target.files[0]);
+            }
+        });
+
+        function previewImage(file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImg.src = e.target.result;
+                uploadArea.style.display = 'none';
+                imagePreview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeImage() {
+            fileInput.value = '';
+            uploadArea.style.display = 'flex';
+            imagePreview.style.display = 'none';
+            previewImg.src = '';
+        }
+
+        function resetForm() {
+            removeImage();
+            results.style.display = 'none';
+            form.style.display = 'block';
+        }
+
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            form.style.display = 'none';
+            loader.style.display = 'block';
+            results.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/classify', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                loader.style.display = 'none';
+
+                if (data.success) {
+                    displayResults(data);
+                    results.style.display = 'block';
+                } else {
+                    alert('Error: ' + (data.error || 'Unknown error occurred'));
+                    form.style.display = 'block';
+                }
+            } catch (error) {
+                loader.style.display = 'none';
+                alert('Error: ' + error.message);
+                form.style.display = 'block';
+            }
+        });
+
+        function displayResults(data) {
+            document.getElementById('predictedClass').textContent = data.predicted_class;
+            document.getElementById('confidence').textContent = data.confidence.toFixed(2);
+
+            const badge = document.getElementById('confidenceBadge');
+            if (data.confidence >= 90) {
+                badge.className = 'confidence-badge high';
+            } else if (data.confidence >= 70) {
+                badge.className = 'confidence-badge medium';
+            } else {
+                badge.className = 'confidence-badge low';
+            }
+
+            const probList = document.getElementById('probabilityList');
+            probList.innerHTML = '';
+            
+            for (const [className, prob] of Object.entries(data.all_predictions)) {
+                const probItem = document.createElement('div');
+                probItem.className = 'probability-item';
+                probItem.innerHTML = `
+                    <span class="prob-label">${className}</span>
+                    <div class="prob-bar-container">
+                        <div class="prob-bar" style="width: ${prob}%"></div>
+                    </div>
+                    <span class="prob-value">${prob.toFixed(2)}%</span>
+                `;
+                probList.appendChild(probItem);
+            }
+        }
+    </script>
+</body>
+</html>

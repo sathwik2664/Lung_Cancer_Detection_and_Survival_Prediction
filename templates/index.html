@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lung Cancer Detection & Analysis System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Lung Cancer Detection & Analysis</h1>
+            <p class="subtitle">Advanced AI-Powered Diagnostic System</p>
+        </header>
+
+        <div class="features-grid">
+            <div class="feature-card" onclick="window.location.href='/classification'">
+                <div class="icon"></div>
+                <h2>Cancer Classification</h2>
+                <p>Upload lung tissue images to detect and classify cancer types using deep learning</p>
+                <button class="btn btn-primary">Start Classification</button>
+            </div>
+
+            <div class="feature-card" onclick="window.location.href='/survival'">
+                <div class="icon"></div>
+                <h2>Survival Prediction</h2>
+                <p>Analyze patient data to predict survival rates and risk levels</p>
+                <button class="btn btn-secondary">Predict Survival</button>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>About This System</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>Classification Model</strong>
+                    <p>Identifies three types: Adenocarcinoma (ACA), Normal Lung, and Squamous Cell Carcinoma (SCC)</p>
+                </div>
+                <div class="info-item">
+                    <strong>Survival Model</strong>
+                    <p>Evaluates 23 clinical factors to assess patient risk and survival probability</p>
+                </div>
+                <div class="info-item">
+                    <strong>AI Technology</strong>
+                    <p>Powered by TensorFlow deep learning and machine learning algorithms</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Lung Cancer Detection System. For research and educational purposes.</p>
+    </footer>
+</body>
+</html>

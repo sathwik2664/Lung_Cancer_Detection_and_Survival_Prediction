@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survival Rate Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="/">← Back to Home</a>
+        </nav>
+
+        <header>
+            <h1>📊 Survival Rate Prediction</h1>
+            <p class="subtitle">Enter patient data for risk assessment</p>
+        </header>
+
+        <div class="form-section">
+            <form id="survivalForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" name="Age" required min="1" max="120" value="55">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" name="Gender" required>
+                            <option value="1">Male</option>
+                            <option value="2">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="airPollution">Air Pollution (1-10)</label>
+                        <input type="number" id="airPollution" name="Air Pollution" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alcoholUse">Alcohol Use (1-10)</label>
+                        <input type="number" id="alcoholUse" name="Alcohol use" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dustAllergy">Dust Allergy (1-10)</label>
+                        <input type="number" id="dustAllergy" name="Dust Allergy" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="occupationalHazards">Occupational Hazards (1-10)</label>
+                        <input type="number" id="occupationalHazards" name="OccuPational Hazards" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="geneticRisk">Genetic Risk (1-10)</label>
+                        <input type="number" id="geneticRisk" name="Genetic Risk" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chronicLungDisease">Chronic Lung Disease (1-10)</label>
+                        <input type="number" id="chronicLungDisease" name="chronic Lung Disease" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="balancedDiet">Balanced Diet (1-10)</label>
+                        <input type="number" id="balancedDiet" name="Balanced Diet" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="obesity">Obesity (1-10)</label>
+                        <input type="number" id="obesity" name="Obesity" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="smoking">Smoking (1-10)</label>
+                        <input type="number" id="smoking" name="Smoking" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passiveSmoker">Passive Smoker (1-10)</label>
+                        <input type="number" id="passiveSmoker" name="Passive Smoker" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chestPain">Chest Pain (1-10)</label>
+                        <input type="number" id="chestPain" name="Chest Pain" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coughingBlood">Coughing of Blood (1-10)</label>
+                        <input type="number" id="coughingBlood" name="Coughing of Blood" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fatigue">Fatigue (1-10)</label>
+                        <input type="number" id="fatigue" name="Fatigue" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weightLoss">Weight Loss (1-10)</label>
+                        <input type="number" id="weightLoss" name="Weight Loss" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="shortnessBreath">Shortness of Breath (1-10)</label>
+                        <input type="number" id="shortnessBreath" name="Shortness of Breath" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wheezing">Wheezing (1-10)</label>
+                        <input type="number" id="wheezing" name="Wheezing" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="swallowingDifficulty">Swallowing Difficulty (1-10)</label>
+                        <input type="number" id="swallowingDifficulty" name="Swallowing Difficulty" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clubbingNails">Clubbing of Finger Nails (1-10)</label>
+                        <input type="number" id="clubbingNails" name="Clubbing of Finger Nails" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="frequentCold">Frequent Cold (1-10)</label>
+                        <input type="number" id="frequentCold" name="Frequent Cold" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dryCough">Dry Cough (1-10)</label>
+                        <input type="number" id="dryCough" name="Dry Cough" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="snoring">Snoring (1-10)</label>
+                        <input type="number" id="snoring" name="Snoring" min="1" max="10" value="5">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="loadSampleData()">Load Sample Data</button>
+                    <button type="submit" class="btn btn-primary btn-large">Predict Survival</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="loader" class="loader" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing patient data...</p>
+        </div>
+
+        <div id="results" class="results-section" style="display: none;">
+            <h2>Prediction Results</h2>
+            
+            <div class="result-card highlight">
+                <h3>Risk Assessment</h3>
+                <div class="result-value" id="survivalPrediction">-</div>
+                <div class="confidence-badge" id="confidenceBadge">
+                    Confidence: <span id="confidence">-</span>%
+                </div>
+            </div>
+
+            <div class="result-card">
+                <h3>Recommendation</h3>
+                <p id="recommendation" class="recommendation-text"></p>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="resetSurvivalForm()">New Prediction</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('survivalForm');
+        const loader = document.getElementById('loader');
+        const results = document.getElementById('results');
+
+        function randomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function loadSampleData() {
+    document.getElementById('age').value = randomInt(30, 85);
+    document.getElementById('gender').value = randomInt(1, 2);
+
+    document.getElementById('airPollution').value = randomInt(1, 10);
+    document.getElementById('alcoholUse').value = randomInt(1, 10);
+    document.getElementById('dustAllergy').value = randomInt(1, 10);
+    document.getElementById('occupationalHazards').value = randomInt(1, 10);
+    document.getElementById('geneticRisk').value = randomInt(1, 10);
+    document.getElementById('chronicLungDisease').value = randomInt(1, 10);
+    document.getElementById('balancedDiet').value = randomInt(1, 10);
+    document.getElementById('obesity').value = randomInt(1, 10);
+    document.getElementById('smoking').value = randomInt(1, 10);
+    document.getElementById('passiveSmoker').value = randomInt(1, 10);
+    document.getElementById('chestPain').value = randomInt(1, 10);
+    document.getElementById('coughingBlood').value = randomInt(1, 10);
+    document.getElementById('fatigue').value = randomInt(1, 10);
+    document.getElementById('weightLoss').value = randomInt(1, 10);
+    document.getElementById('shortnessBreath').value = randomInt(1, 10);
+    document.getElementById('wheezing').value = randomInt(1, 10);
+    document.getElementById('swallowingDifficulty').value = randomInt(1, 10);
+    document.getElementById('clubbingNails').value = randomInt(1, 10);
+    document.getElementById('frequentCold').value = randomInt(1, 10);
+    document.getElementById('dryCough').value = randomInt(1, 10);
+    document.getElementById('snoring').value = randomInt(1, 10);
+}
+
+        function resetSurvivalForm() {
+            form.reset();
+            results.style.display = 'none';
+            document.querySelector('.form-section').style.display = 'block';
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(form);
+            const patientData = {};
+            
+            for (let [key, value] of formData.entries()) {
+                patientData[key] = key === 'Age' ? parseInt(value) : parseInt(value) || 0;
+            }
+
+            document.querySelector('.form-section').style.display = 'none';
+            loader.style.display = 'block';
+            results.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/predict-survival', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(patientData)
+                });
+
+                const data = await response.json();
+                loader.style.display = 'none';
+
+                if (data.success) {
+                    displaySurvivalResults(data);
+                    results.style.display = 'block';
+                } else {
+                    alert('Error: ' + (data.error || 'Unknown error occurred'));
+                    document.querySelector('.form-section').style.display = 'block';
+                }
+            } catch (error) {
+                loader.style.display = 'none';
+                alert('Error: ' + error.message);
+                document.querySelector('.form-section').style.display = 'block';
+            }
+        });
+
+function displaySurvivalResults(data) {
+    const predictionText = document.getElementById('survivalPrediction');
+    const confidenceBadge = document.getElementById('confidenceBadge');
+    const confidenceValue = document.getElementById('confidence');
+    const recommendation = document.getElementById('recommendation');
+
+    // ✅ Show risk text from backend
+    predictionText.textContent = data.survival_prediction;
+
+    // ✅ Confidence
+    confidenceValue.textContent = data.confidence.toFixed(2);
+    confidenceBadge.style.display = 'block';
+
+    // 🔥 COLOR + BADGE BASED ON RISK LEVEL
+    confidenceBadge.className = 'confidence-badge';
+
+    if (data.risk_level === 2) {
+        confidenceBadge.classList.add('high');
+        predictionText.style.color = '#e53935'; // red
+    } 
+    else if (data.risk_level === 1) {
+        confidenceBadge.classList.add('medium');
+        predictionText.style.color = '#fb8c00'; // orange
+    } 
+    else {
+        confidenceBadge.classList.add('low');
+        predictionText.style.color = '#43a047'; // green
+    }
+
+    // 🔥 RECOMMENDATION FIX (THIS WAS THE BIG BUG)
+    if (data.risk_level === 2) {
+        recommendation.innerHTML = `
+            <strong>🚨 High Risk Detected</strong><br>
+            Immediate medical attention is strongly advised:
+            <ul>
+                <li>Consult an oncologist immediately</li>
+                <li>Undergo detailed diagnostic screening</li>
+                <li>Begin treatment planning</li>
+                <li>Strict lifestyle modifications</li>
+            </ul>
+        `;
+    } 
+    else if (data.risk_level === 1) {
+        recommendation.innerHTML = `
+            <strong>⚠️ Medium Risk Detected</strong><br>
+            Preventive measures and monitoring are recommended:
+            <ul>
+                <li>Consult a pulmonologist</li>
+                <li>Schedule periodic health evaluations</li>
+                <li>Reduce risk factors (smoking, pollution)</li>
+                <li>Adopt healthier lifestyle habits</li>
+            </ul>
+        `;
+    } 
+    else {
+        recommendation.innerHTML = `
+            <strong>✅ Low Risk Profile</strong><br>
+            Continue maintaining good health practices:
+            <ul>
+                <li>Regular health check-ups</li>
+                <li>Balanced diet and exercise</li>
+                <li>Avoid smoking and pollutants</li>
+                <li>Stay alert to symptoms</li>
+            </ul>
+        `;
+    }
+}
+
+    </script>
+</body>
+</html>
